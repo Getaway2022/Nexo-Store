@@ -7,6 +7,7 @@ Tienda full-stack con Next.js, Spring Boot y PostgreSQL. Incluye catálogo, carr
 - Tienda: [https://nexo-store-roan.vercel.app](https://nexo-store-roan.vercel.app)
 - API: [https://nexo-store-gfqu.onrender.com/api](https://nexo-store-gfqu.onrender.com/api)
 - Panel administrativo: [https://nexo-store-roan.vercel.app/admin/login](https://nexo-store-roan.vercel.app/admin/login)
+- Documentación interactiva (Swagger): [https://nexo-store-gfqu.onrender.com/swagger-ui.html](https://nexo-store-gfqu.onrender.com/swagger-ui.html)
 
 El frontend Next.js está desplegado en Vercel. El backend Spring Boot y la base de datos PostgreSQL están desplegados en Render. Las credenciales administrativas se configuran como variables privadas en Render y no deben almacenarse en el repositorio.
 
@@ -77,7 +78,8 @@ npm.cmd run lint
 npm.cmd run build
 
 cd ../backend
-mvn test
+mvn verify          # pruebas + verificación de formato
+mvn spotless:apply  # formatea el código Java (google-java-format)
 ```
 
 GitHub Actions repite estas comprobaciones en cada push y pull request.

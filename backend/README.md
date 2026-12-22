@@ -10,6 +10,15 @@ mvn spring-boot:run
 
 La API usa `http://localhost:8080`. El frontend Next.js usa el puerto `3000`.
 
+Documentación interactiva: `http://localhost:8080/swagger-ui.html` (OpenAPI en `/v3/api-docs`). Para probar endpoints de administración, obtén un token en `POST /api/auth/login` y pégalo en el botón **Authorize**.
+
+## Pruebas y formato
+
+```powershell
+mvn verify          # pruebas unitarias + verificación de formato (Spotless)
+mvn spotless:apply  # formatea con google-java-format
+```
+
 ## Acceso administrativo
 
 - Usuario: `admin@nexo.pe`
